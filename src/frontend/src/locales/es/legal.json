@@ -1,0 +1,564 @@
+{
+  "privacy": {
+    "title": "Aviso de privacidad - {{APP_NAME}}",
+    "updated": "Última actualización: 19 de octubre de 2026",
+    "toc": "En esta página",
+    "sections": [
+      {
+        "h": "1. Responsable del tratamiento de datos",
+        "blocks": [
+          {
+            "p": "**{{APP_COMPANY}}** (en adelante \"{{APP_COMPANY}}\" o \"nosotros\") es responsable del tratamiento de los datos personales que nos proporciones a través de **{{APP_NAME}}** en {{LOCALITY_NAME}}."
+          },
+          {
+            "p": "El tratamiento de tus datos se rige por la **Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)** y la normativa aplicable que de ella derive."
+          },
+          {
+            "p": "La autoridad garante en materia de protección de datos personales en posesión de los particulares es la **Secretaría Anticorrupción y Buen Gobierno**, a través de su órgano denominado **Transparencia para el Pueblo**, que asumió las funciones del extinto INAI."
+          },
+          {
+            "p": "Para cualquier asunto relacionado con tus datos personales puedes contactarnos en: **Correo electrónico:** {{CONTACT_EMAIL}}, **WhatsApp / Teléfono:** {{CONTACT_PHONE}}."
+          }
+        ]
+      },
+      {
+        "h": "2. Datos personales que recabamos",
+        "blocks": [
+          { "p": "{{APP_NAME}} puede recopilar las siguientes categorías de datos personales:" },
+          { "h3": "Datos proporcionados directamente por el titular" },
+          {
+            "ul": [
+              "**Cuenta de usuario:** alias, correo electrónico, número telefónico (opcional) y contraseña, almacenada exclusivamente como hash bcrypt irreversible.",
+              "**Acceso con Google:** identificador de tu cuenta de Google, si eliges este método de acceso.",
+              "**Verificación telefónica:** número telefónico al que enviamos códigos de un solo uso (OTP) por WhatsApp.",
+              "**Reportes:** ubicación geográfica (coordenadas), categoría, severidad, descripción, proveedor de servicio y folio ante autoridad que proporciones.",
+              "**Evidencia:** fotografías y documentos que adjuntes a tus reportes."
+            ]
+          },
+          { "h3": "Datos recabados automáticamente" },
+          {
+            "ul": [
+              "**Actividad en la plataforma:** votos de confirmación o negación, historial de estatus de tus reportes y nivel de gamificación.",
+              "**Datos técnicos:** dirección IP, agente de usuario (navegador, dispositivo, sistema operativo) y registros de acceso y errores, con fines de seguridad y operación.",
+              "**Preferencias almacenadas en tu navegador:** tokens de sesión, idioma y tema (consulta la Política de cookies y caché)."
+            ]
+          },
+          { "h3": "Datos personales sensibles" },
+          {
+            "p": "{{APP_NAME}} **no recaba ni trata datos personales sensibles** (aquellos que puedan revelar origen racial o étnico, estado de salud, información genética, creencias religiosas, filosóficas o morales, afiliación sindical, opiniones políticas o preferencia sexual). En caso de que en el futuro fuera necesario tratar algún dato sensible, se solicitará tu consentimiento expreso y por escrito conforme a la LFPDPPP."
+          }
+        ]
+      },
+      {
+        "h": "3. Finalidades del tratamiento",
+        "blocks": [
+          {
+            "p": "Los datos personales que recopilamos se utilizan para las siguientes finalidades:"
+          },
+          { "h3": "Finalidades primarias (necesarias para la prestación del servicio)" },
+          {
+            "ul": [
+              "Crear, autenticar y gestionar tu cuenta, incluido el envío de códigos de verificación por WhatsApp.",
+              "Publicar y mostrar tus reportes de forma anónima en el mapa público de {{LOCALITY_NAME}}.",
+              "Registrar votos de confirmación o negación sobre reportes y el historial de su estatus.",
+              "Operar la gamificación interna (nivel de usuario).",
+              "Prevenir abuso: aplicar límites de publicación, detectar reportes duplicados y moderar contenido.",
+              "Garantizar la seguridad de la plataforma y cumplir con las obligaciones legales aplicables."
+            ]
+          },
+          { "h3": "Finalidades secundarias (opcionales)" },
+          {
+            "p": "Actualmente {{APP_NAME}} **no utiliza tus datos para finalidades secundarias** como marketing o publicidad. Si en el futuro se incorporan finalidades secundarias, se solicitará tu consentimiento, el cual podrás revocar en cualquier momento sin que ello afecte la prestación del servicio."
+          },
+          {
+            "p": "El tratamiento para las finalidades primarias no requiere consentimiento adicional por ser necesario para la relación jurídica o de servicio. Registramos la versión de este aviso que aceptaste al crear tu cuenta."
+          }
+        ]
+      },
+      {
+        "h": "4. Anonimato de los reportes",
+        "blocks": [
+          {
+            "p": "Los reportes que publicas en la plataforma son **anónimos**: el mapa público nunca expone tu nombre, correo, teléfono ni alias. Tu identidad se vincula a los reportes únicamente dentro del sistema, para autenticación, prevención de abuso, moderación y gamificación."
+          },
+          {
+            "p": "Las zonas y mapas de concentración muestran agregados de reportes, nunca la identidad de quienes los emiten."
+          }
+        ]
+      },
+      {
+        "h": "5. Evidencia fotográfica y documental",
+        "blocks": [
+          {
+            "p": "Las fotografías que adjuntas se **recodifican en tu navegador antes de subirse**, lo que elimina sus metadatos (EXIF), como coordenadas GPS e información del dispositivo."
+          },
+          {
+            "p": "Los archivos se almacenan en almacenamiento de objetos desacoplados de tu identidad, bajo claves aleatorias, y su subida se realiza mediante URLs prefirmadas de corta duración (15 minutos)."
+          }
+        ]
+      },
+      {
+        "h": "6. Medidas de seguridad",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} implementa medidas de seguridad administrativas y técnicas para proteger tus datos personales contra acceso no autorizado, pérdida, alteración o divulgación indebida. Entre ellas destacan:"
+          },
+          {
+            "ul": [
+              "Cifrado en tránsito mediante TLS/HTTPS.",
+              "Contraseñas almacenadas exclusivamente como hash bcrypt irreversible.",
+              "Códigos OTP y tokens de sesión almacenados como hash; tokens de refresco revocables.",
+              "Limitación de velocidad (rate limiting) en los endpoints de autenticación y publicación.",
+              "Registro de las acciones de moderación realizadas por administradores."
+            ]
+          },
+          { "h3": "Uso de Google reCAPTCHA v3" },
+          {
+            "p": "Esta aplicación está protegida por **reCAPTCHA v3 de Google** al crear cuentas y publicar reportes, sujeto a la Política de Privacidad y los Términos de Servicio de Google. reCAPTCHA opera en segundo plano para detectar actividad automatizada; Google puede recopilar datos del navegador y dispositivo, cookies, patrones de comportamiento durante la navegación, dirección IP y duración de la visita, procesados conforme a sus propias políticas."
+          }
+        ]
+      },
+      {
+        "h": "7. Terceros y encargados del tratamiento",
+        "blocks": [
+          {
+            "p": "Para la prestación del servicio, {{APP_COMPANY}} comparte datos personales con los siguientes encargados del tratamiento, que actúan bajo sus instrucciones y conforme a sus propias políticas de privacidad:"
+          },
+          {
+            "ul": [
+              "**Mapbox:** mapas y búsqueda de direcciones; recibe tu dirección IP y consultas de búsqueda.",
+              "**Google LLC:** inicio de sesión con Google, si lo utilizas.",
+              "**Meta WhatsApp Business:** envío de códigos de un solo uso a tu número telefónico.",
+              "**Almacenamiento de objetos compatible con S3:** archivos de evidencia.",
+              "**Google reCAPTCHA v3:** verificación anti-bot en el registro y la publicación de reportes."
+            ]
+          },
+          {
+            "p": "{{APP_COMPANY}} **no vende ni cede datos personales** a terceros con fines comerciales propios de dichos terceros."
+          }
+        ]
+      },
+      {
+        "h": "8. Cookies y tecnologías de almacenamiento",
+        "blocks": [
+          {
+            "p": "{{APP_NAME}} utiliza únicamente almacenamiento estrictamente necesario: una cookie de preferencias, almacenamiento local del navegador (tokens de sesión, idioma y tema) y un service worker que almacena en caché recursos estáticos. Las respuestas de la API y los datos de reportes **nunca se almacenan en caché** por el service worker."
+          },
+          {
+            "p": "El detalle completo está disponible en la **Política de cookies y caché** de la aplicación. No utilizamos cookies de publicidad, analítica ni remarketing."
+          }
+        ]
+      },
+      {
+        "h": "9. Derechos ARCO",
+        "blocks": [
+          {
+            "p": "Como titular de los datos personales, tienes derecho a ejercer los siguientes derechos frente a {{APP_COMPANY}} en cualquier momento:"
+          },
+          {
+            "ul": [
+              "**Acceso:** conocer qué datos personales tenemos sobre ti y cómo los tratamos.",
+              "**Rectificación:** solicitar la corrección de datos inexactos o incompletos.",
+              "**Cancelación:** solicitar la supresión de tus datos, incluida tu cuenta y tus reportes.",
+              "**Oposición:** oponerte al tratamiento de tus datos para finalidades secundarias o por motivos legítimos particulares."
+            ]
+          },
+          {
+            "p": "Para ejercer tus derechos ARCO, envía un correo electrónico a **{{CONTACT_EMAIL}}** con el asunto \"Derechos ARCO\", indicando: (i) tu nombre completo y medio para recibir la respuesta; (ii) los documentos que acrediten tu identidad o, en su caso, la representación legal; (iii) la descripción clara y precisa de los datos respecto de los que buscas ejercer el derecho; y (iv) el derecho específico que deseas ejercer o la solicitud concreta."
+          },
+          {
+            "p": "Daremos respuesta a tu solicitud en un plazo máximo de **20 días hábiles** contados a partir del día siguiente a su recepción, ampliable por una sola vez hasta por **10 días hábiles** adicionales cuando esté justificado. De resultar procedente, la solicitud se hará efectiva dentro de los **15 días hábiles** siguientes a la fecha de la respuesta. El ejercicio de los derechos ARCO es **gratuito**."
+          },
+          {
+            "p": "Si consideras que tu derecho a la protección de datos personales ha sido vulnerado, puedes presentar tu inconformidad ante la **Secretaría Anticorrupción y Buen Gobierno** a través de **Transparencia para el Pueblo**."
+          }
+        ]
+      },
+      {
+        "h": "10. Transferencias de datos personales",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} **no transfiere datos personales a terceros** distintos de los encargados del tratamiento descritos en la Sección 7, sin consentimiento previo del titular, salvo cuando la transferencia sea requerida por autoridad competente o resulte necesaria para la celebración o ejecución de la relación jurídica contigo, conforme a la LFPDPPP."
+          }
+        ]
+      },
+      {
+        "h": "11. Conservación de datos",
+        "blocks": [
+          {
+            "p": "Los datos personales se conservan durante el tiempo necesario para cumplir las finalidades descritas en este aviso y las obligaciones legales aplicables:"
+          },
+          {
+            "ul": [
+              "**Datos de cuenta:** mientras la cuenta esté activa; tras su cancelación se eliminan o anonimizan.",
+              "**Reportes:** mientras sean relevantes en el mapa; los reportes públicos pueden permanecer en forma anonimizada tras la baja de la cuenta.",
+              "**Códigos OTP:** hasta su expiración o consumo; se almacenan únicamente como hash.",
+              "**Tokens de sesión y refresco:** hasta su expiración o revocación.",
+              "**Registros de moderación y consentimiento** (versión aceptada de estos documentos): el tiempo requerido para acreditar obligaciones legales."
+            ]
+          },
+          {
+            "p": "Transcurridos estos plazos, los datos serán eliminados o anonimizados de forma que no sean asociables a personas identificadas o identificables."
+          }
+        ]
+      },
+      {
+        "h": "12. Menores de edad",
+        "blocks": [
+          {
+            "p": "El servicio está dirigido exclusivamente a personas mayores de **18 años**. No recabamos intencionalmente datos personales de menores de edad. Si detectamos que hemos recopilado datos de un menor sin consentimiento parental verificable, procederemos a eliminarlos a la brevedad. Si tienes conocimiento de ello, notifícanos a {{CONTACT_EMAIL}}."
+          }
+        ]
+      },
+      {
+        "h": "13. Cambios al aviso de privacidad",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} se reserva el derecho de modificar este Aviso de Privacidad para adaptarse a cambios legislativos, nuevas prácticas o mejoras de seguridad. Las actualizaciones se publicarán en la aplicación indicando la fecha de última modificación, y la versión que aceptaste queda registrada en tu cuenta. El uso continuado de la plataforma tras la publicación de los cambios constituye aceptación de la versión actualizada."
+          }
+        ]
+      },
+      {
+        "h": "14. Contacto",
+        "blocks": [
+          {
+            "p": "Para cualquier duda, solicitud o comentario relacionado con este Aviso de Privacidad o con el tratamiento de tus datos personales, comunícate con nosotros:"
+          },
+          {
+            "ul": [
+              "**Correo electrónico:** {{CONTACT_EMAIL}}",
+              "**WhatsApp / Teléfono:** {{CONTACT_PHONE}}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos y condiciones - {{APP_NAME}}",
+    "updated": "Última actualización: 19 de octubre de 2026",
+    "toc": "En esta página",
+    "sections": [
+      {
+        "h": "1. Identificación y aceptación",
+        "blocks": [
+          {
+            "p": "Estos Términos y Condiciones (en adelante \"Términos\") regulan el acceso y uso de **{{APP_NAME}}**, plataforma operada por **{{APP_COMPANY}}** (en adelante \"{{APP_COMPANY}}\" o \"nosotros\") para {{LOCALITY_NAME}}."
+          },
+          {
+            "p": "Al crear una cuenta, marcar la casilla de aceptación o utilizar la plataforma, el usuario declara haber leído, comprendido y aceptado en su totalidad estos Términos y el **Aviso de privacidad** de {{APP_COMPANY}}. La versión aceptada queda registrada en tu cuenta."
+          },
+          {
+            "p": "Si no estás de acuerdo con alguna disposición de estos Términos, debes abstenerte de utilizar el servicio. Estos Términos constituyen un acuerdo legalmente vinculante entre tú y {{APP_COMPANY}}."
+          }
+        ]
+      },
+      {
+        "h": "2. Definiciones",
+        "blocks": [
+          {
+            "p": "A efectos de estos Términos, los siguientes conceptos tendrán el significado que se indica:"
+          },
+          {
+            "ul": [
+              "**Plataforma:** la aplicación {{APP_NAME}}, su API, mapa y servicios asociados.",
+              "**Usuario:** persona física registrada que publica o consulta reportes.",
+              "**Reporte:** publicación georreferenciada sobre el estado de un servicio básico o infraestructura, con su descripción, categoría y severidad.",
+              "**Evidencia:** fotografías o documentos adjuntos a un reporte.",
+              "**Voto:** confirmación o negación que un Usuario emite sobre un reporte.",
+              "**Nivel:** puntaje interno de gamificación asociado a la actividad del Usuario."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "3. Descripción del servicio",
+        "blocks": [
+          {
+            "p": "{{APP_NAME}} es una plataforma ciudadana que permite reportar el estado de servicios básicos e infraestructura en {{LOCALITY_NAME}}, adjuntar evidencia fotográfica o documental, confirmar o negar reportes de otros usuarios y consultar mapas de concentración por zona."
+          },
+          {
+            "p": "Los reportes se muestran en el mapa público de forma anónima. {{APP_NAME}} es una iniciativa de tecnología cívica y **no sustituye a los canales oficiales de gobierno**."
+          }
+        ]
+      },
+      {
+        "h": "4. Registro y cuenta",
+        "blocks": [
+          {
+            "p": "El registro requiere un alias, correo electrónico y contraseña; opcionalmente puedes acceder con tu cuenta de Google o verificar tu número telefónico mediante un código enviado por WhatsApp. Al registrarte te obligas a:"
+          },
+          {
+            "ul": [
+              "Proporcionar datos veraces y mantenerlos actualizados.",
+              "Conservar la confidencialidad de tus credenciales y notificar cualquier acceso no autorizado.",
+              "No crear cuentas múltiples ni suplantar la identidad de terceros."
+            ]
+          },
+          { "p": "Eres responsable de toda actividad realizada desde tu cuenta." }
+        ]
+      },
+      {
+        "h": "5. Contenido del usuario y licencia",
+        "blocks": [
+          {
+            "p": "Conservas la titularidad de los textos, fotografías y documentos que publicas. Al subirlos otorgas a {{APP_COMPANY}} una licencia no exclusiva, gratuita y mundial para almacenarlos, reproducirlos y mostrarlos como parte de la plataforma."
+          },
+          {
+            "p": "Declaras que cuentas con el derecho de compartir dicho contenido y que este no infringe derechos de terceros."
+          }
+        ]
+      },
+      {
+        "h": "6. Reglas de publicación",
+        "blocks": [
+          { "p": "Todo reporte debe ser veraz y cumplir las siguientes reglas:" },
+          {
+            "ul": [
+              "Ubicarse dentro del área de servicio de {{LOCALITY_NAME}}.",
+              "No contener contenido falso, ofensivo, difamatorio, ilícito ni que vulnere la privacidad de terceros.",
+              "No incluir datos personales de terceros en descripciones ni en la evidencia.",
+              "Respetar los límites de publicación diaria y la detección de reportes duplicados configurados en la plataforma."
+            ]
+          },
+          {
+            "p": "El incumplimiento puede derivar en la ocultación del reporte y la suspensión de la cuenta conforme a la Sección 10."
+          }
+        ]
+      },
+      {
+        "h": "7. Reportes ante autoridad",
+        "blocks": [
+          {
+            "p": "Puedes indicar que un reporte fue presentado ante una autoridad e incluir el folio correspondiente; dicha información es una declaración tuya y {{APP_NAME}} no verifica su autenticidad."
+          },
+          {
+            "p": "{{APP_NAME}} no es un canal oficial de gobierno y **no garantiza revisión ni respuesta de ninguna autoridad**. Para emergencias utiliza siempre los canales oficiales (911)."
+          }
+        ]
+      },
+      {
+        "h": "8. Votos y gamificación",
+        "blocks": [
+          {
+            "p": "Los votos de confirmación o negación deben emitirse de buena fe conforme a tu conocimiento del hecho reportado. El nivel de gamificación es un indicador interno **sin valor monetario ni canjeable**."
+          },
+          {
+            "p": "Queda prohibido manipular votos o niveles, incluido el uso de cuentas múltiples, bots o coordinación para distorsionar la información."
+          }
+        ]
+      },
+      {
+        "h": "9. Conductas prohibidas",
+        "blocks": [
+          { "p": "Además de lo dispuesto en estas reglas, está prohibido:" },
+          {
+            "ul": [
+              "Extraer información de la plataforma de forma automatizada (scraping) o eludir sus límites técnicos.",
+              "Interferir con la operación, seguridad o disponibilidad del servicio.",
+              "Realizar ingeniería inversa salvo en lo permitido por la ley aplicable.",
+              "Eludir o interferir con los mecanismos anti-bot o de verificación de la plataforma.",
+              "Usar la plataforma para acosar, amenazar o vigilar a personas."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "10. Moderación",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} puede ocultar reportes que incumplan estos Términos y suspender o eliminar cuentas, registrando cada acción de moderación. Los reportes publicados pueden permanecer en el mapa público en forma anónima."
+          },
+          {
+            "p": "Las decisiones de moderación son discrecionales pero se ejercen de buena fe; puedes impugnarlas contactándonos conforme a la Sección 19."
+          }
+        ]
+      },
+      {
+        "h": "11. Propiedad intelectual",
+        "blocks": [
+          {
+            "p": "La plataforma, su código, diseño, marca y contenido propio son titularidad de {{APP_COMPANY}}. Se te concede una licencia limitada, revocable y no transferible para usarla conforme a estos Términos."
+          }
+        ]
+      },
+      {
+        "h": "12. Garantías y descargo",
+        "blocks": [
+          {
+            "p": "El servicio se proporciona \"tal cual\" y \"según disponibilidad\". {{APP_COMPANY}} no garantiza disponibilidad continua, ausencia de errores ni la exactitud del contenido generado por usuarios, del cual cada Usuario es el único responsable."
+          }
+        ]
+      },
+      {
+        "h": "13. Limitación de responsabilidad",
+        "blocks": [
+          { "p": "En la máxima medida permitida por la legislación aplicable:" },
+          {
+            "ul": [
+              "{{APP_COMPANY}} no será responsable por daños indirectos, incidentales, consecuentes o lucro cesante derivados del uso de la plataforma.",
+              "{{APP_COMPANY}} no asume responsabilidad por decisiones u omisiones de autoridades, ni por fallas de servicios de terceros (Mapbox, Google, Meta WhatsApp, almacenamiento en la nube), cuyos servicios están sujetos a sus propios términos y condiciones.",
+              "Nada en estos Términos limita los derechos irrenunciables que la ley otorga a los consumidores."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "14. Indemnización",
+        "blocks": [
+          {
+            "p": "Te obligas a defender, indemnizar y mantener indemne a {{APP_COMPANY}}, sus directivos, empleados y colaboradores frente a cualquier reclamación, daño, pérdida, responsabilidad, costo y gasto (incluidos honorarios de abogados) que surja de tu contenido, del incumplimiento de estos Términos o del uso de la plataforma de forma contraria a la ley o a terceros."
+          }
+        ]
+      },
+      {
+        "h": "15. Suspensión y terminación",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} podrá suspender o terminar tu acceso de forma inmediata ante el incumplimiento de estos Términos, el uso ilícito de la plataforma o el requerimiento de autoridad competente."
+          },
+          {
+            "p": "Puedes dejar de usar el servicio y solicitar la baja de tu cuenta en cualquier momento conforme al Aviso de privacidad."
+          }
+        ]
+      },
+      {
+        "h": "16. Fuerza mayor",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} no será responsable por retrasos o incumplimientos debidos a causas fuera de su control razonable, incluyendo desastres naturales, fallas generalizadas de infraestructura de internet, acciones gubernamentales o fallas de proveedores críticos de terceros."
+          }
+        ]
+      },
+      {
+        "h": "17. Modificaciones a los términos",
+        "blocks": [
+          {
+            "p": "{{APP_COMPANY}} podrá modificar estos Términos; las modificaciones se publicarán en la aplicación con la fecha de actualización indicada en el encabezado. Cuando los cambios sean sustanciales se anunciarán con anticipación razonable; si no los aceptas, debes dejar de usar el servicio antes de que surtan efecto. Ninguna modificación tendrá efecto retroactivo en tu perjuicio."
+          }
+        ]
+      },
+      {
+        "h": "18. Ley aplicable y jurisdicción",
+        "blocks": [
+          {
+            "p": "Estos Términos se rigen e interpretan conforme a las leyes de los **Estados Unidos Mexicanos**. Las partes intentarán resolver cualquier controversia de buena fe mediante comunicación directa en un plazo de **15 días hábiles**; de no lograrse un acuerdo, se someterán a la jurisdicción de los tribunales competentes de la **Ciudad de México, México**, renunciando a cualquier otro fuero que pudiera corresponderles."
+          },
+          {
+            "p": "Cuando tengas el carácter de **consumidor**, conservarás los derechos irrenunciables que la Ley Federal de Protección al Consumidor te otorga, incluido acudir a la **PROFECO** para la conciliación de controversias y demandar ante el tribunal de tu propio domicilio."
+          }
+        ]
+      },
+      {
+        "h": "19. Contacto",
+        "blocks": [
+          {
+            "p": "Para consultas, aclaraciones o asuntos relacionados con estos Términos y Condiciones:"
+          },
+          {
+            "ul": [
+              "**Correo electrónico:** {{CONTACT_EMAIL}}",
+              "**WhatsApp / Teléfono:** {{CONTACT_PHONE}}"
+            ]
+          },
+          { "p": "Responderemos en un plazo máximo de **3 días hábiles**." }
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Política de cookies y caché - {{APP_NAME}}",
+    "updated": "Última actualización: 19 de octubre de 2026",
+    "toc": "En esta página",
+    "sections": [
+      {
+        "h": "1. Tecnologías que utilizamos",
+        "blocks": [
+          {
+            "p": "{{APP_NAME}} utiliza únicamente tecnologías estrictamente necesarias para operar: **cookies propias**, **almacenamiento local del navegador (localStorage)** y un **service worker de caché**. No utilizamos cookies de terceros con fines publicitarios."
+          }
+        ]
+      },
+      {
+        "h": "2. Cookies",
+        "blocks": [
+          { "p": "Las cookies que utiliza la aplicación son:" },
+          {
+            "ul": [
+              "**Cookie de bienvenida:** recuerda que cerraste el mensaje de bienvenida para no mostrarlo de nuevo.",
+              "**Preferencia de idioma:** puede almacenarse como cookie (español/inglés)."
+            ]
+          },
+          {
+            "p": "Todas las cookies se configuran con el atributo **SameSite=Lax** y no se comparten con terceros."
+          }
+        ]
+      },
+      {
+        "h": "3. Almacenamiento local del navegador",
+        "blocks": [
+          { "p": "El almacenamiento local (localStorage) guarda:" },
+          {
+            "ul": [
+              "Tokens de sesión (acceso y refresco), necesarios para mantener tu sesión iniciada.",
+              "Preferencia de tema (claro/oscuro) e idioma."
+            ]
+          },
+          { "p": "Borrar los datos del sitio elimina estos elementos y cierra tu sesión." }
+        ]
+      },
+      {
+        "h": "4. Caché del service worker",
+        "blocks": [
+          {
+            "p": "Un service worker almacena en caché los recursos estáticos de la aplicación (estructura, scripts y estilos) en tu dispositivo, para acelerar la carga y permitir el uso durante cortes breves de conectividad."
+          },
+          {
+            "ul": [
+              "Solo se almacenan recursos del mismo origen; las respuestas de la API y los datos de reportes **nunca se guardan en caché**.",
+              "Las versiones de caché obsoletas se eliminan automáticamente con cada actualización de la aplicación."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "5. Tecnologías de terceros",
+        "blocks": [
+          {
+            "p": "Mapbox puede procesar datos técnicos, como tu dirección IP, al servir los mapas, conforme a su propia política de privacidad. Fuera de ello, la aplicación **no carga píxeles, scripts de analítica ni rastreadores** de terceros."
+          },
+          {
+            "p": "Al crear una cuenta o publicar un reporte, **Google reCAPTCHA v3** puede establecer cookies (como `_GRECAPTCHA`) y recopilar datos del navegador para detectar automatización, sujeto a las políticas de Google."
+          }
+        ]
+      },
+      {
+        "h": "6. Gestión y eliminación",
+        "blocks": [
+          {
+            "p": "Puedes eliminar las cookies, el almacenamiento local y el caché del service worker en cualquier momento desde la configuración de tu navegador; al hacerlo se cerrará tu sesión y la aplicación volverá a descargar sus recursos."
+          },
+          {
+            "p": "Al continuar usando {{APP_NAME}} en {{LOCALITY_NAME}} aceptas el uso de este almacenamiento esencial."
+          }
+        ]
+      },
+      {
+        "h": "7. Cambios a esta política",
+        "blocks": [
+          {
+            "p": "Si incorporamos nuevas tecnologías de almacenamiento o rastreo, esta política se actualizará y el cambio se anunciará en la aplicación indicando la fecha de modificación en el encabezado."
+          }
+        ]
+      },
+      {
+        "h": "8. Contacto",
+        "blocks": [
+          {
+            "p": "Para cualquier duda relacionada con esta política: **Correo electrónico:** {{CONTACT_EMAIL}}, **WhatsApp / Teléfono:** {{CONTACT_PHONE}}."
+          }
+        ]
+      }
+    ]
+  }
+}

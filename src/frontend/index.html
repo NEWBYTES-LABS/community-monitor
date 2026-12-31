@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="__THEME_COLOR__" />
+    <meta name="description" content="__APP_DESCRIPTION__" />
+    <meta name="robots" content="index,follow" />
+    <link rel="preconnect" href="https://api.mapbox.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="__APP_NAME__" />
+    <meta property="og:title" content="__APP_NAME__" />
+    <meta property="og:description" content="__APP_DESCRIPTION__" />
+    <meta property="og:image" content="/icons/icon-512.png" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="__APP_NAME__" />
+    <meta name="twitter:description" content="__APP_DESCRIPTION__" />
+    <meta name="twitter:image" content="/icons/icon-512.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "__APP_NAME_JSON__",
+        "applicationCategory": "GovernmentApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["es", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "__PRICE_CURRENCY__" }
+      }
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="__APP_NAME__" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <title>__APP_NAME__</title>
+    <script src="/config.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

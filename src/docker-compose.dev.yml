@@ -1,0 +1,22 @@
+name: community-monitor
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-15432}:5432"
+
+  api:
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-18090}:${API_PORT:-8090}"
+
+  web:
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-18091}:${WEB_PORT:-8091}"
+    networks: !reset
+      - default
+    labels: !reset []
+
+networks:
+  proxy_network:
+    external: false
+    driver: bridge

@@ -1,0 +1,62 @@
+# Ingress is Cloudflare -> cloudflared -> Caddy -> this container. Cloudflare
+# overwrites CF-Connecting-IP, so it is the only trustworthy client address.
+# Never append to a client-supplied X-Forwarded-For: the API's per-IP rate
+# limits would be spoofable. Direct (loopback/dev) requests fall back to the
+# socket address.
+map $http_cf_connecting_ip $client_ip {
+    default $http_cf_connecting_ip;
+    ""      $remote_addr;
+}
+
+# Caddy sets X-Forwarded-Proto; fall back to the local scheme when absent.
+map $http_x_forwarded_proto $forwarded_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+
+server {
+    listen ${WEB_PORT};
+    listen [::]:${WEB_PORT};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    include /etc/nginx/conf.d/security-headers.inc;
+
+    location = /config.js {
+        alias /tmp/runtime/config.js;
+        types { }
+        default_type application/javascript;
+        include /etc/nginx/conf.d/security-headers.inc;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location = /index.html {
+        alias /tmp/runtime/index.html;
+        include /etc/nginx/conf.d/security-headers.inc;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    location = /api/healthz {
+        proxy_pass http://api:${API_PORT}/healthz;
+    }
+
+    location /api/ {
+        # API bodies are small JSON; evidence uploads go straight to S3 via
+        # presigned URLs. Explicit limits instead of nginx defaults.
+        client_max_body_size 1m;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        proxy_send_timeout 30s;
+
+        proxy_pass http://api:${API_PORT};
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-For $client_ip;
+        proxy_set_header X-Forwarded-Proto $forwarded_proto;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -1,0 +1,6 @@
+@CommunityMonitor.Api_HostAddress = http://localhost:5136
+
+GET {{CommunityMonitor.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

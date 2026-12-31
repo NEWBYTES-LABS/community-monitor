@@ -1,0 +1,244 @@
+{
+  "app": {
+    "tagline": "Citizen reports for {{locality}}"
+  },
+  "attribution": {
+    "poweredBy": "Powered by <project>Community Monitor</project> by <author>Newbytes Labs</author> · <license>AGPL-3.0</license>"
+  },
+  "seo": {
+    "description": "Report and track urban issues in {{locality}} on the map: potholes, street lighting, litter and more."
+  },
+  "nav": {
+    "map": "Map",
+    "myReports": "My Reports",
+    "login": "Sign in",
+    "register": "Sign up",
+    "logout": "Sign out",
+    "admin": "Administration",
+    "installApp": "Install app",
+    "menu": "Menu",
+    "navigation": "Navigation",
+    "viewRepository": "View repository"
+  },
+  "deployCta": {
+    "menuTitle": "Deploy for your city",
+    "menuSubtitle": "Launch this monitor for your city or custom area",
+    "title": "Deploy for your city or custom area",
+    "body": "Community Monitor is an open-source, white-label platform ready to adapt to any municipality, neighborhood, campus, or custom geographic area with your own branding.",
+    "selfHostTitle": "Free self-hosting (AGPL-3.0)",
+    "selfHostBody": "Deploy with Docker and configure map bounds, colors, and branding through environment variables.",
+    "selfHostAction": "View repository on GitHub",
+    "managedTitle": "Custom implementation",
+    "managedBody": "Looking for managed hosting, technical support, or commercial customization for your city or organization?",
+    "managedAction": "Request implementation"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "legal": {
+    "nav": "Legal",
+    "privacy": "Privacy notice",
+    "terms": "Terms and conditions",
+    "cookies": "Cookie policy",
+    "notConfigured": "Not configured",
+    "acceptTerms": "I accept the <terms>terms and conditions</terms> and the <privacy>privacy notice</privacy>"
+  },
+  "auth": {
+    "identifier": "Email or phone",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "alias": "Public alias",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "login": "Sign in",
+    "rememberMe": "Remember me",
+    "register": "Create account",
+    "google": "Continue with Google",
+    "or": "or",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already have an account?",
+    "error": "Action failed. Check your details.",
+    "captcha": "We couldn't verify you're human. Try again.",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "Recover password",
+    "forgotHint": "We'll send you a link to reset your password.",
+    "sendReset": "Send link",
+    "resetSent": "If the email is registered, we sent you a link to reset your password.",
+    "resetTitle": "Reset password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match",
+    "reset": "Reset",
+    "resetSuccess": "Your password was updated. You can sign in now.",
+    "resetInvalid": "The link is invalid or expired. Request a new one.",
+    "backToLogin": "Back to sign in",
+    "otp": {
+      "continue": "Continue with WhatsApp",
+      "phone": "WhatsApp number",
+      "phoneHint": "With country code, e.g. +52 871 123 4567",
+      "send": "Send code",
+      "sent": "We sent you a code via WhatsApp",
+      "code": "6-digit code",
+      "verify": "Verify",
+      "resend": "Use another number or resend",
+      "invalid": "Invalid or expired code",
+      "cooldown": "Code already sent. Please wait a moment.",
+      "unavailable": "Code delivery is unavailable"
+    }
+  },
+  "report": {
+    "new": "New report",
+    "savePrompt": "Your report is ready. Choose how to save it:",
+    "empty": "No reports yet",
+    "public": "Public",
+    "private": "Private",
+    "publicHint": "Share this report on the public map so neighbors can see it and confirm it. Your identity is never shown.",
+    "confirm": "Still happening",
+    "deny": "No longer happening",
+    "since": "Since",
+    "updated": "Updated",
+    "duplicate": "You already reported this today near this location.",
+    "tooMany": "Report limit reached. Try again tomorrow.",
+    "promoteWarn": "Reporting to an authority means you already filed a formal complaint (with the municipality or the service provider) and have a folio. Your report will change to \"Reported to authority\" and you cannot undo it.",
+    "resolveWarn": "Marking as resolved confirms the issue has been taken care of. The report will be closed as \"Resolved\" and you cannot undo it.",
+    "status": {
+      "SOCIAL": "Social",
+      "AUTHORITY": "Reported to authority",
+      "RESOLVED": "Resolved"
+    }
+  },
+  "level": {
+    "0": "New neighbor",
+    "1": "Observing neighbor",
+    "2": "Active citizen",
+    "3": "Community monitor"
+  },
+  "filters": {
+    "all": "All",
+    "allProviders": "All providers"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "welcome": {
+    "title": "Welcome",
+    "body": "{{appName}} is the citizen map of {{locality}}: report water, road, internet and public service issues, and track them until they are resolved.",
+    "anon": "Reports are anonymous: the public map never shows your identity.",
+    "legal": "By using this site you accept our <terms>Terms and conditions</terms> and <privacy>Privacy notice</privacy>.",
+    "explore": "Explore the map",
+    "join": "Create account",
+    "dontShow": "Don't show again"
+  },
+  "form": {
+    "category": "Category",
+    "severity": "Severity",
+    "severityNone": "Not specified",
+    "template": "Common issue",
+    "templateCustom": "Other (describe it)",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "changeLocation": "Change location",
+    "provider": "Provider",
+    "description": "Description",
+    "photo": "Photo (optional)",
+    "authorityFolio": "Authority folio",
+    "promote": "Report to authority",
+    "resolve": "Mark resolved",
+    "evidence": "Evidence (photo or PDF)"
+  },
+  "admin": {
+    "title": "Administration panel",
+    "hidden": "Hidden",
+    "hide": "Hide",
+    "unhide": "Unhide",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "sev": {
+      "add": "Add severity option",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "key": "Key (lowercase slug)",
+      "nameEs": "Name (Spanish)",
+      "nameEn": "Name (English)",
+      "sort": "Sort order",
+      "confirmDelete": "Delete \"{{key}}\"? Reports keep their history."
+    },
+    "vis": {
+      "public": "Public",
+      "private": "Private",
+      "hidden": "Hidden"
+    },
+    "suspended": "Suspended",
+    "suspendUser": "Suspend user",
+    "reactivateUser": "Reactivate user",
+    "suspendNote": "Active sessions will be revoked.",
+    "reason": "Reason (optional)",
+    "apply": "Apply",
+    "changeStatus": "Change status",
+    "visibilityAction": "Visibility",
+    "searchUsers": "Search by alias…",
+    "empty": "No results",
+    "tabs": {
+      "reports": "Reports",
+      "users": "Users",
+      "severities": "Severities",
+      "activity": "Activity"
+    },
+    "kpi": {
+      "reports": "Reports",
+      "last24h": "Last 24 h",
+      "social": "In social",
+      "authority": "With authority",
+      "resolved": "Resolved",
+      "hidden": "Hidden",
+      "users": "Users",
+      "suspended": "Suspended",
+      "last7d": "+{{n}} in 7 days"
+    },
+    "detail": {
+      "author": "Author",
+      "created": "Created",
+      "folio": "Folio",
+      "status": "Status",
+      "visibility": "Visibility",
+      "public": "Public",
+      "private": "Private",
+      "email": "Email",
+      "level": "Level",
+      "joined": "Joined"
+    },
+    "act": {
+      "admin": "Admin",
+      "empty": "No recent activity"
+    }
+  },
+  "map": {
+    "placeholder": "The interactive map arrives in the next phase",
+    "noApiKey": "Set VITE_MAPBOX_ACCESS_TOKEN to view the map",
+    "pickHint": "Click the map or type an address to place your report",
+    "outOfArea": "Reports can only be placed within the municipality of {{locality}}",
+    "searchAddress": "Search address…",
+    "zone": {
+      "reports": "{{count}} report",
+      "reports_plural": "{{count}} reports",
+      "open": "{{count}} open",
+      "resolved": "{{count}} resolved",
+      "issues": "Issues in this area"
+    },
+    "stats": {
+      "title": "Reports",
+      "wellness": "Quality of life",
+      "resolved": "{{count}} resolved"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.legal-doc {
+  color: var(--color-fg);
+}
+
+.legal-doc h1 {
+  font-size: 1.15rem;
+  margin-top: 0;
+}
+
+.legal-doc .legal-updated {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: -0.35rem;
+}
+
+.legal-doc .legal-toc p {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.legal-doc .legal-toc ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.legal-doc .legal-toc a {
+  color: var(--color-primary-text);
+}
+
+.legal-doc h2 {
+  font-size: 1rem;
+  margin: 1.1rem 0 0.3rem;
+}
+
+.legal-doc h3 {
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0.2rem;
+}
+
+.legal-doc p {
+  line-height: 1.65;
+  font-size: 0.92rem;
+}
+
+.legal-doc ul {
+  margin: 0.25rem 0 0.6rem;
+  padding-left: 1.35rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.legal-doc li {
+  margin-bottom: 0.2rem;
+}
+
+.legal-attribution {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+
+.legal-attribution a {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .spinner {
+    animation: none !important;
+  }
+}

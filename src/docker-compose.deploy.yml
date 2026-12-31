@@ -1,0 +1,274 @@
+name: community-monitor
+
+services:
+  db:
+    image: postgis/postgis:18-3.6@sha256:4a43e3c3e5d55b9208240fc71db543b79c638766280c625a425bd0a2390989c4
+    restart: unless-stopped
+    stop_grace_period: 60s
+    shm_size: 256mb
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-community_monitor}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  api:
+    image: ${GHCR_IMAGE_PREFIX:?GHCR_IMAGE_PREFIX is required}/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    restart: unless-stopped
+    environment:
+      API_PORT: ${API_PORT:-8090}
+      ASPNETCORE_URLS: http://+:${API_PORT:-8090}
+      DB_CONNECTION_STRING: Host=db;Port=5432;Database=${POSTGRES_DB:-community_monitor};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD}
+      AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME:-community-monitor-dev}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_BASE_PATH: ${AWS_BASE_PATH:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required (min 32 chars)}
+      RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-60}
+      REPORTS_PER_DAY: ${REPORTS_PER_DAY:-10}
+      REPORTS_PER_DAY_PER_PHONE: ${REPORTS_PER_DAY_PER_PHONE:-25}
+      REPORT_DUPLICATE_RADIUS_METERS: ${REPORT_DUPLICATE_RADIUS_METERS:-100}
+      RUN_MIGRATIONS: "false"
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_TEMPLATE_NAME: ${WHATSAPP_TEMPLATE_NAME:-}
+      WHATSAPP_TEMPLATE_LANGUAGE: ${WHATSAPP_TEMPLATE_LANGUAGE:-es_MX}
+      WHATSAPP_API_VERSION: ${WHATSAPP_API_VERSION:-v26.0}
+      WHATSAPP_TEMPLATE_OTP_BUTTON: ${WHATSAPP_TEMPLATE_OTP_BUTTON:-true}
+      OTP_CODE_TTL_MINUTES: ${OTP_CODE_TTL_MINUTES:-10}
+      OTP_PER_PHONE_PER_DAY: ${OTP_PER_PHONE_PER_DAY:-5}
+      MAILGUN_ENDPOINT: ${MAILGUN_ENDPOINT:-api.mailgun.net}
+      MAILGUN_DOMAIN: ${MAILGUN_DOMAIN:-}
+      MAILGUN_SECRET: ${MAILGUN_SECRET:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
+      MAIL_REPLY_ADDRESS: ${MAIL_REPLY_ADDRESS:-}
+      APP_NAME: ${APP_NAME:-}
+      APP_COMPANY: ${APP_COMPANY:-}
+      APP_PRIMARY_COLOR: ${APP_PRIMARY_COLOR:-${VITE_THEME_PRIMARY_COLOR:-#8c52ff}}
+      APP_BASE_URL: ${APP_BASE_URL:-}
+      ZONES_SEED_FILE: ${ZONES_SEED_FILE:-}
+      WEB_DOMAIN: ${WEB_DOMAIN:-}
+      PASSWORD_RESET_TTL_MINUTES: ${PASSWORD_RESET_TTL_MINUTES:-60}
+      RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY:-}
+      RECAPTCHA_MIN_SCORE: ${RECAPTCHA_MIN_SCORE:-0.5}
+      SERVICE_AREA_MIN_LAT: ${SERVICE_AREA_MIN_LAT:--90}
+      SERVICE_AREA_MAX_LAT: ${SERVICE_AREA_MAX_LAT:-90}
+      SERVICE_AREA_MIN_LNG: ${SERVICE_AREA_MIN_LNG:--180}
+      SERVICE_AREA_MAX_LNG: ${SERVICE_AREA_MAX_LNG:-180}
+    volumes:
+      - ./seed:/app/Data/CustomSeed:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:$${API_PORT:-8090}/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # One-shot: `docker compose run --rm migrate` (deploy workflow) applies EF
+  # migrations + seeds and exits. Profile keeps it out of `up`.
+  migrate:
+    image: ${GHCR_IMAGE_PREFIX:?GHCR_IMAGE_PREFIX is required}/api:${IMAGE_TAG:?IMAGE_TAG is required}
+    profiles: ["migrate"]
+    restart: "no"
+    command: ["--migrate"]
+    environment:
+      ASPNETCORE_URLS: http://+:${API_PORT:-8090}
+      DB_CONNECTION_STRING: Host=db;Port=5432;Database=${POSTGRES_DB:-community_monitor};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD}
+      AWS_S3_BUCKET_NAME: ${AWS_S3_BUCKET_NAME:-community-monitor-dev}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required (min 32 chars)}
+      RUN_MIGRATIONS: "false"
+      ADMIN_SEED_EMAIL: ${ADMIN_SEED_EMAIL:-}
+      ADMIN_SEED_PASSWORD: ${ADMIN_SEED_PASSWORD:-}
+      ZONES_SEED_FILE: ${ZONES_SEED_FILE:-}
+    volumes:
+      - ./seed:/app/Data/CustomSeed:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    image: ${GHCR_IMAGE_PREFIX:?GHCR_IMAGE_PREFIX is required}/web:${IMAGE_TAG:?IMAGE_TAG is required}
+    restart: unless-stopped
+    environment:
+      S3_PUBLIC_ORIGIN: ${S3_PUBLIC_ORIGIN:?S3_PUBLIC_ORIGIN is required (bucket origin for CSP)}
+      WEB_PORT: ${WEB_PORT:-8091}
+      API_PORT: ${API_PORT:-8090}
+      VITE_APP_NAME: "${VITE_APP_NAME:-}"
+      VITE_APP_COMPANY: "${VITE_APP_COMPANY:-Community Monitor}"
+      VITE_APP_COMPANY_URL: "${VITE_APP_COMPANY_URL:-}"
+      VITE_APP_LOGO_URL: "${VITE_APP_LOGO_URL:-}"
+      VITE_LOCALITY_NAME: "${VITE_LOCALITY_NAME:-Your City}"
+      VITE_CONTACT_EMAIL: "${VITE_CONTACT_EMAIL:-}"
+      VITE_CONTACT_PHONE: "${VITE_CONTACT_PHONE:-}"
+      VITE_CURRENCY: "${VITE_CURRENCY:-USD}"
+      VITE_MAP_DEFAULT_LAT: "${VITE_MAP_DEFAULT_LAT:-0}"
+      VITE_MAP_DEFAULT_LNG: "${VITE_MAP_DEFAULT_LNG:-0}"
+      VITE_MAP_DEFAULT_ZOOM: "${VITE_MAP_DEFAULT_ZOOM:-2}"
+      VITE_MAP_MIN_ZOOM: "${VITE_MAP_MIN_ZOOM:-2}"
+      VITE_MAP_MAX_ZOOM: "${VITE_MAP_MAX_ZOOM:-19}"
+      VITE_MAP_COUNTRY: "${VITE_MAP_COUNTRY:-}"
+      VITE_MAP_BOUNDS_WEST: "${VITE_MAP_BOUNDS_WEST:--180}"
+      VITE_MAP_BOUNDS_SOUTH: "${VITE_MAP_BOUNDS_SOUTH:--85}"
+      VITE_MAP_BOUNDS_EAST: "${VITE_MAP_BOUNDS_EAST:-180}"
+      VITE_MAP_BOUNDS_NORTH: "${VITE_MAP_BOUNDS_NORTH:-85}"
+      VITE_THEME_PRIMARY_COLOR: "${VITE_THEME_PRIMARY_COLOR:-#8c52ff}"
+      VITE_THEME_SECONDARY_COLOR: "${VITE_THEME_SECONDARY_COLOR:-#64748b}"
+      VITE_MAPBOX_ACCESS_TOKEN: "${VITE_MAPBOX_ACCESS_TOKEN:-}"
+      VITE_RECAPTCHA_SITE_KEY: "${VITE_RECAPTCHA_SITE_KEY:-}"
+      VITE_CF_BEACON_TOKEN: "${VITE_CF_BEACON_TOKEN:-}"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - default
+      - proxy_network
+    labels:
+      caddy: http://${WEB_DOMAIN:-community-monitor.local}
+      caddy.reverse_proxy: "{{upstreams ${WEB_PORT:-8091}}}"
+    ports:
+      - "127.0.0.1:${SMOKE_PORT:-18091}:${WEB_PORT:-8091}"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:$${WEB_PORT:-8091}/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx:uid=101,gid=101
+      - /etc/nginx/conf.d:uid=101,gid=101
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  db-backup:
+    image: postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-community_monitor}
+      BACKUP_INTERVAL: ${BACKUP_INTERVAL:-86400}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+      BACKUP_UPLOAD_CMD: ${BACKUP_UPLOAD_CMD:-}
+      BACKUP_UPLOAD_CMD_B64: ${BACKUP_UPLOAD_CMD_B64:-}
+    volumes:
+      - ../scripts/backup.sh:/backup.sh:ro
+      - backup-data:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    driver: bridge
+  proxy_network:
+    external: true
+    name: ${PROXY_NETWORK_NAME:-proxy_network}
+
+volumes:
+  db-data:
+  backup-data:

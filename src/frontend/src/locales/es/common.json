@@ -1,0 +1,244 @@
+{
+  "app": {
+    "tagline": "Reportes ciudadanos de {{locality}}"
+  },
+  "attribution": {
+    "poweredBy": "Impulsado por <project>Community Monitor</project> de <author>Newbytes Labs</author> · <license>AGPL-3.0</license>"
+  },
+  "seo": {
+    "description": "Reporta y sigue incidencias urbanas de {{locality}} en el mapa: baches, alumbrado, basura y más."
+  },
+  "nav": {
+    "map": "Mapa",
+    "myReports": "Mis reportes",
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "logout": "Cerrar sesión",
+    "admin": "Administración",
+    "installApp": "Instalar app",
+    "menu": "Menú",
+    "navigation": "Navegación",
+    "viewRepository": "Ver repositorio"
+  },
+  "deployCta": {
+    "menuTitle": "Implementa en tu ciudad",
+    "menuSubtitle": "Lleva este monitor a tu ciudad o zona personalizada",
+    "title": "Implementa en tu ciudad o zona personalizada",
+    "body": "Community Monitor es una plataforma de código abierto lista para adaptarse a cualquier municipio, colonia, campus o área geográfica con tu propia marca.",
+    "selfHostTitle": "Autohospedaje gratuito (AGPL-3.0)",
+    "selfHostBody": "Despliega con Docker y configura mapa, límites, colores e identidad mediante variables de entorno.",
+    "selfHostAction": "Ver repositorio en GitHub",
+    "managedTitle": "Implementación a la medida",
+    "managedBody": "¿Buscas despliegue gestionado, soporte técnico o personalización comercial para tu ciudad u organización?",
+    "managedAction": "Solicitar implementación"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "legal": {
+    "nav": "Legal",
+    "privacy": "Aviso de privacidad",
+    "terms": "Términos y condiciones",
+    "cookies": "Política de cookies",
+    "notConfigured": "No configurado",
+    "acceptTerms": "Acepto los <terms>términos y condiciones</terms> y el <privacy>aviso de privacidad</privacy>"
+  },
+  "auth": {
+    "identifier": "Correo o teléfono",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "alias": "Alias público",
+    "password": "Contraseña",
+    "passwordHint": "Mínimo 8 caracteres",
+    "login": "Iniciar sesión",
+    "rememberMe": "Recuérdame",
+    "register": "Crear cuenta",
+    "google": "Continuar con Google",
+    "or": "o",
+    "noAccount": "¿No tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "error": "No se pudo completar la acción. Revisa tus datos.",
+    "captcha": "No pudimos verificar que eres humano. Inténtalo de nuevo.",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Recuperar contraseña",
+    "forgotHint": "Te enviaremos un enlace para restablecer tu contraseña.",
+    "sendReset": "Enviar enlace",
+    "resetSent": "Si el correo está registrado, te enviamos un enlace para restablecer tu contraseña.",
+    "resetTitle": "Restablecer contraseña",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden",
+    "reset": "Restablecer",
+    "resetSuccess": "Tu contraseña se actualizó. Ya puedes iniciar sesión.",
+    "resetInvalid": "El enlace es inválido o ya venció. Solicita uno nuevo.",
+    "backToLogin": "Volver a iniciar sesión",
+    "otp": {
+      "continue": "Continuar con WhatsApp",
+      "phone": "Número de WhatsApp",
+      "phoneHint": "Con código de país, ej. +52 871 123 4567",
+      "send": "Enviar código",
+      "sent": "Te enviamos un código por WhatsApp",
+      "code": "Código de 6 dígitos",
+      "verify": "Verificar",
+      "resend": "Usar otro número o reenviar",
+      "invalid": "Código inválido o expirado",
+      "cooldown": "Ya te enviamos un código. Espera un momento.",
+      "unavailable": "El envío de códigos no está disponible"
+    }
+  },
+  "report": {
+    "new": "Nuevo reporte",
+    "savePrompt": "Tu reporte está listo. Elige cómo guardarlo:",
+    "empty": "Aún no tienes reportes",
+    "public": "Público",
+    "private": "Privado",
+    "publicHint": "Comparte este reporte en el mapa público para que tus vecinos lo vean y lo confirmen. Tu identidad nunca se muestra.",
+    "confirm": "Sigue pasando",
+    "deny": "Ya no pasa",
+    "since": "Desde",
+    "updated": "Actualizado",
+    "duplicate": "Ya registraste este reporte hoy cerca de esta ubicación.",
+    "tooMany": "Alcanzaste el límite de reportes. Inténtalo mañana.",
+    "promoteWarn": "Reportar a la autoridad significa que ya presentaste una denuncia formal (ante el ayuntamiento o el proveedor del servicio) y cuentas con un folio. Tu reporte pasará al estado «Ante autoridad» y no podrás deshacerlo.",
+    "resolveWarn": "Marcar como resuelto confirma que el problema ya fue atendido. El reporte se cerrará con estado «Resuelto» y no podrás revertirlo.",
+    "status": {
+      "SOCIAL": "Social",
+      "AUTHORITY": "Ante autoridad",
+      "RESOLVED": "Resuelto"
+    }
+  },
+  "level": {
+    "0": "Nuevo vecino",
+    "1": "Vecino observador",
+    "2": "Ciudadano activo",
+    "3": "Monitor comunitario"
+  },
+  "filters": {
+    "all": "Todos",
+    "allProviders": "Todos los proveedores"
+  },
+  "modal": {
+    "close": "Cerrar"
+  },
+  "welcome": {
+    "title": "Bienvenido",
+    "body": "{{appName}} es el mapa ciudadano de {{locality}}: reporta fallas de agua, calles, internet y servicios públicos, y sigue su avance hasta que se resuelvan.",
+    "anon": "Los reportes son anónimos: el mapa público nunca muestra tu identidad.",
+    "legal": "Al utilizar este sitio aceptas nuestros <terms>Términos y condiciones</terms> y el <privacy>Aviso de privacidad</privacy>.",
+    "explore": "Explorar el mapa",
+    "join": "Crear cuenta",
+    "dontShow": "No volver a mostrar"
+  },
+  "form": {
+    "category": "Categoría",
+    "severity": "Severidad",
+    "severityNone": "Sin especificar",
+    "template": "Problema común",
+    "templateCustom": "Otro (describir)",
+    "cancel": "Cancelar",
+    "continue": "Continuar",
+    "back": "Atrás",
+    "changeLocation": "Cambiar ubicación",
+    "provider": "Proveedor",
+    "description": "Descripción",
+    "photo": "Foto (opcional)",
+    "authorityFolio": "Folio de la autoridad",
+    "promote": "Reportar a autoridad",
+    "resolve": "Marcar resuelto",
+    "evidence": "Evidencia (foto o PDF)"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "hidden": "Oculto",
+    "hide": "Ocultar",
+    "unhide": "Mostrar",
+    "suspend": "Suspender",
+    "reactivate": "Reactivar",
+    "sev": {
+      "add": "Agregar opción de severidad",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "save": "Guardar",
+      "key": "Clave (slug en minúsculas)",
+      "nameEs": "Nombre (español)",
+      "nameEn": "Nombre (inglés)",
+      "sort": "Orden",
+      "confirmDelete": "¿Eliminar «{{key}}»? Los reportes conservan su historial."
+    },
+    "vis": {
+      "public": "Públicos",
+      "private": "Privados",
+      "hidden": "Ocultos"
+    },
+    "suspended": "Suspendido",
+    "suspendUser": "Suspender usuario",
+    "reactivateUser": "Reactivar usuario",
+    "suspendNote": "Se revocarán sus sesiones activas.",
+    "reason": "Motivo (opcional)",
+    "apply": "Aplicar",
+    "changeStatus": "Cambiar estado",
+    "visibilityAction": "Visibilidad",
+    "searchUsers": "Buscar por alias…",
+    "empty": "Sin resultados",
+    "tabs": {
+      "reports": "Reportes",
+      "users": "Usuarios",
+      "severities": "Severidades",
+      "activity": "Actividad"
+    },
+    "kpi": {
+      "reports": "Reportes",
+      "last24h": "Últimas 24 h",
+      "social": "En social",
+      "authority": "Con autoridad",
+      "resolved": "Resueltos",
+      "hidden": "Ocultos",
+      "users": "Usuarios",
+      "suspended": "Suspendidos",
+      "last7d": "+{{n}} en 7 días"
+    },
+    "detail": {
+      "author": "Autor",
+      "created": "Creado",
+      "folio": "Folio",
+      "status": "Estado",
+      "visibility": "Visibilidad",
+      "public": "Público",
+      "private": "Privado",
+      "email": "Correo",
+      "level": "Nivel",
+      "joined": "Registro"
+    },
+    "act": {
+      "admin": "Admin",
+      "empty": "Sin actividad reciente"
+    }
+  },
+  "map": {
+    "placeholder": "El mapa interactivo llega en la siguiente fase",
+    "noApiKey": "Configura VITE_MAPBOX_ACCESS_TOKEN para ver el mapa",
+    "pickHint": "Haz clic en el mapa o escribe la dirección para ubicar tu reporte",
+    "outOfArea": "Solo puedes ubicar reportes dentro del municipio de {{locality}}",
+    "searchAddress": "Buscar dirección…",
+    "zone": {
+      "reports": "{{count}} reporte",
+      "reports_plural": "{{count}} reportes",
+      "open": "{{count}} abiertos",
+      "resolved": "{{count}} resueltos",
+      "issues": "Problemas en esta zona"
+    },
+    "stats": {
+      "title": "Reportes",
+      "wellness": "Satisfacción Ciudadana",
+      "resolved": "{{count}} resueltos"
+    }
+  }
+}

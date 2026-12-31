@@ -1,0 +1,70 @@
+Community Monitor
+Copyright (c) 2026 Newbytes Labs (https://newbyteslabs.com)
+
+This product includes software developed by Newbytes Labs.
+Source repository: https://github.com/NEWBYTES-LABS/community-monitor
+
+======================================================================
+License
+======================================================================
+
+Community Monitor is licensed under the GNU Affero General Public
+License, version 3 or later (AGPL-3.0-or-later). See the LICENSE file
+in the root of this repository for the full license text.
+
+======================================================================
+Required Attribution (AGPLv3 Section 7(b))
+======================================================================
+
+Pursuant to Section 7(b) of the GNU Affero General Public License v3.0,
+all forks, source redistributions, derivative works, and hosted/network
+deployments of Community Monitor MUST preserve the following reasonable
+legal notice and author attribution:
+
+  1. In the application user interface (footer and legal/about notices):
+     "Powered by Community Monitor by Newbytes Labs · AGPL-3.0"
+     (or its localized equivalent, e.g. in Spanish:
+     "Impulsado por Community Monitor de Newbytes Labs · AGPL-3.0")
+     with active links to:
+       - Project: https://github.com/NEWBYTES-LABS/community-monitor
+       - Author:  https://newbyteslabs.com
+       - License: https://github.com/NEWBYTES-LABS/community-monitor/blob/main/LICENSE
+
+  2. In this NOTICE file and in project documentation describing the
+     deployment or derivative work.
+
+Removing, obscuring, hiding, or altering these attribution notices in
+publicly accessible deployments or redistributions is not permitted
+under the AGPLv3 + Section 7(b) terms unless you hold a separate
+commercial license from Newbytes Labs.
+
+======================================================================
+Additional Permission: Mapbox GL JS Linking Exception (AGPLv3 Section 7)
+======================================================================
+
+As an additional permission under Section 7 of the GNU Affero General
+Public License v3.0, the copyright holder (Newbytes Labs) grants you
+permission to link, combine, and convey Community Monitor together with
+Mapbox GL JS (`mapbox-gl`) and Mapbox web APIs, even though Mapbox GL
+JS and Mapbox services are distributed under separate, proprietary
+terms. You must still comply with Mapbox's own license and terms of
+service, as well as the AGPLv3 obligations for Community Monitor itself
+and all other Covered Works.
+
+Note: If you remove this additional permission in a derivative work,
+you may do so under Section 7 of the AGPLv3.
+
+======================================================================
+Commercial White-Label Licensing
+======================================================================
+
+Organizations (including municipalities, civic groups, and commercial
+vendors) that wish to:
+  - remove or white-label the upstream attribution notice, or
+  - distribute or host proprietary modifications without disclosing
+    source code under AGPLv3
+
+may obtain a commercial license from Newbytes Labs:
+
+  Email:   contacto@newbyteslabs.com
+  Website: https://newbyteslabs.com

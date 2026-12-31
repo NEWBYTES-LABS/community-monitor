@@ -1,0 +1,49 @@
+name: Feature Request
+description: Propose new functionality
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the roadmap and open issues before requesting. Duplicate requests dilute signal.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What can't you do today? Be specific — avoid solution framing here.
+      placeholder: "I can't do X without doing Y manually every time, which breaks flow when..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you build? Include rough API/UX sketch if applicable.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else did you consider? Why did you reject it?
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      description: Who benefits and how often?
+      options:
+        - High — blocks core workflow for many users
+        - Medium — improves common workflow
+        - Low — nice to have, niche use case
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Related issues, prior art, implementation hints.

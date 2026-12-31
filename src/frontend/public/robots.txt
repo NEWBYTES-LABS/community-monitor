@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /my-reports
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /login
+Disallow: /register
+Disallow: /legal/

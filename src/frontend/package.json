@@ -1,0 +1,62 @@
+{
+  "name": "community-monitor-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
+  "author": "Newbytes Labs <contacto@newbyteslabs.com> (https://newbyteslabs.com)",
+  "homepage": "https://github.com/NEWBYTES-LABS/community-monitor#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NEWBYTES-LABS/community-monitor.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/ubuntu": "^5.3.0",
+    "@tanstack/react-query": "^5.108.4",
+    "i18next": "^26.7.2",
+    "i18next-browser-languagedetector": "^8.3.1",
+    "lucide": "^1.87.0",
+    "lucide-react": "^1.87.0",
+    "mapbox-gl": "^3.36.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^17.1.13",
+    "react-map-gl": "^8.1.3",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "jsdom": "^28.0.0",
+    "msw": "^2.12.4",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.5"
+  }
+}

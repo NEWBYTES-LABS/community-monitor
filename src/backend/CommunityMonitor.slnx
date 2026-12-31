@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CommunityMonitor.Api/CommunityMonitor.Api.csproj" />
+  <Project Path="CommunityMonitor.Tests/CommunityMonitor.Tests.csproj" />
+</Solution>
